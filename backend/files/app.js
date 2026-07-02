@@ -5,7 +5,7 @@ import { Client } from "pg";
 import create from "./actions/create.js";
 import {configDotenv} from "dotenv";
 import login from "./actions/login.js";
-
+import logout from "./actions/logout.js";
 configDotenv();
 const app=express();
 try{
@@ -36,6 +36,7 @@ app.use(session(config));
 app.use(express.json());
 app.post("/create",create);
 app.post("/login",login);
+app.post("/logout",logout);
 }
 catch(error){
     console.log(error.message);
