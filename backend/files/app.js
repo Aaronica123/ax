@@ -4,6 +4,7 @@ import pgSession  from "connect-pg-simple";
 import { Client } from "pg";
 import create from "./actions/create.js";
 import {configDotenv} from "dotenv";
+import login from "./actions/login.js";
 
 configDotenv();
 const app=express();
@@ -27,12 +28,14 @@ const config={
         tableName:"sessions",
         pool:cl,
         createTableIfMissing:true,
-    })
+    }),
+    
 }
 
 app.use(session(config));
 app.use(express.json());
 app.post("/create",create);
+app.post("/login",login);
 }
 catch(error){
     console.log(error.message);
