@@ -6,7 +6,7 @@ const cn=new Client({
     user:"postgres",
     port:5432,
     host:"localhost",
-    password:process.env.password
+    password:String(process.env.password)
 });
 var c=null;
 async function connect(){
@@ -14,7 +14,7 @@ async function connect(){
         if(!c){
             c=await cn.connect();
         }
-        await cn.query("create table if not exists register(reg_id int primary key, reg_name varch(30));")
+        await cn.query("create table if not exists register(reg_id int primary key, reg_name varchar(30), password varchar(255));")
         console.log("created table and connected");
         await cn.end();
         c=null;
