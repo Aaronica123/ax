@@ -6,8 +6,10 @@ class session{
                 return res.status(200).json({"message":"user is in session"});
             }
             else{
+                const{reg_id,reg_name}=req.body;
                 req.session.user={
-                    "user":100
+                    "reg_id":reg_id,
+                    "reg_name":reg_name
                 }
             await new Promise((resolve,reject)=>{
                 req.session.save((error)=>{
